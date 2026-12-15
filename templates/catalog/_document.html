@@ -1,0 +1,11 @@
+<li class="list-group-item d-flex gap-2 align-items-start" id="doc-{{ doc.id }}">
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'toggle_document' doc.id %}" hx-post="{% url 'toggle_document' doc.id %}" hx-target="#doc-{{ doc.id }}" hx-swap="outerHTML" class="d-flex gap-2 align-items-start w-100">
+    {% csrf_token %}<input type="hidden" name="next" value="{% url 'step_detail' doc.step.slug %}">
+    <button type="submit" class="btn btn-sm {% if checked %}btn-success{% else %}btn-outline-secondary{% endif %}" aria-pressed="{% if checked %}true{% else %}false{% endif %}">{% if checked %}Ready{% else %}Not ready{% endif %}</button>
+    <span><span class="visually-hidden">Document: </span>{{ doc.name }}{% if doc.note %}<br><span class="muted-note">{{ doc.note }}</span>{% endif %}</span>
+  </form>
+  {% else %}
+  <span>{{ doc.name }}{% if doc.note %}<br><span class="muted-note">{{ doc.note }}</span>{% endif %}</span>
+  {% endif %}
+</li>

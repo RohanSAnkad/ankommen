@@ -1,0 +1,21 @@
+// UML deployment view. Render: dot -Tpng deployment.dot -o deployment.png
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.8];
+  node  [fontname="Helvetica", fontsize=12, shape=box3d, style="filled", fillcolor="#FFFFFF", color="#33404D", margin="0.15,0.1"];
+  edge  [fontname="Helvetica", fontsize=10, color="#33404D"];
+  browser [label="«device»\nUser's browser\n(desktop or phone)", fillcolor="#E8F1FB"];
+  subgraph cluster_vm { label="«node» Microsoft Azure VM · Ubuntu 24.04 · Docker Engine"; fontname="Helvetica-Bold"; fontsize=12; style="rounded"; color="#2E5F9E";
+    subgraph cluster_front { label="network: frontend"; fontname="Helvetica"; fontsize=10; style="dashed"; color="#8A94A6";
+      caddy [label="«container» caddy\nCaddy 2.10\nports 80, 443\nLet's Encrypt TLS"];
+    }
+    subgraph cluster_back { label="network: backend (internal, no internet)"; fontname="Helvetica"; fontsize=10; style="dashed"; color="#8A94A6";
+      web [label="«container» web\nPython 3.12 · Django 5.2\nGunicorn (3 workers)\nWhiteNoise static files"];
+      db [label="«container» db\nPostgreSQL 17\nvolume db-data"];
+    }
+  }
+  le [label="«external»\nLet's Encrypt", fillcolor="#F4F6F8"];
+  browser -> caddy [label="HTTPS 443"];
+  caddy -> web [label="HTTP 8000"];
+  web -> db [label="TCP 5432"];
+  caddy -> le [label="ACME", style=dashed];
+}

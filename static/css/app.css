@@ -1,0 +1,51 @@
+/* Ankommen theme on top of Bootstrap 5. Colours meet WCAG 2.1 AA contrast (NF8). */
+:root {
+  --ak-dark: #16243f;
+  --ak-light: #f6f4ee;
+  --ak-accent: #a94f14;
+  --ak-blue: #2e5f9e;
+  --ak-line: #d9d3c5;
+  --bs-body-bg: #f6f4ee;
+  --bs-body-color: #1f2a3a;
+  --bs-link-color-rgb: 46, 95, 158;
+  --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.navbar { background: var(--ak-dark); }
+.navbar-brand { font-weight: 700; letter-spacing: .01em; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 600; color: var(--ak-accent); }
+.hero { background: var(--ak-dark); color: #fff; border-radius: 1rem; }
+.hero p { color: #d7dfec; }
+.card { border: 1px solid var(--ak-line); border-radius: .9rem; }
+.btn-primary { --bs-btn-bg: var(--ak-blue); --bs-btn-border-color: var(--ak-blue); --bs-btn-hover-bg: #244b7d; --bs-btn-hover-border-color: #244b7d; }
+.btn-accent { background: var(--ak-accent); color: #fff; }
+.btn-accent:hover { background: #8a3f0f; color: #fff; }
+
+/* Roadmap */
+.step-row { border-left: 6px solid var(--ak-line); }
+.step-row.status-done { border-left-color: #2f7d4f; }
+.step-row.status-overdue { border-left-color: #b42318; }
+.step-row.status-due_soon { border-left-color: var(--ak-accent); }
+.step-row.status-blocked { border-left-color: #8a94a6; background: #f1efe9; }
+.step-num { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ak-dark); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
+.status-done .step-num { background: #2f7d4f; }
+.badge-status { font-weight: 600; font-size: .8rem; }
+.badge-done { background: #e3f1e8; color: #1f5c38; }
+.badge-overdue { background: #fbe4e2; color: #8f1d14; }
+.badge-due_soon { background: #fbeadb; color: #7a3a0e; }
+.badge-blocked { background: #e6e8ec; color: #3d4757; }
+.badge-open { background: #e5edf7; color: #1f4472; }
+.badge-legal { background: var(--ak-dark); color: #fff; }
+.badge-recommended { background: #fff; color: var(--ak-dark); border: 1px solid var(--ak-line); }
+.progress { height: .75rem; background: #e7e2d6; }
+.progress-bar { background: #2f7d4f; }
+.doc-item { cursor: pointer; }
+.doc-item input { width: 1.2rem; height: 1.2rem; }
+.muted-note { color: #5a6476; font-size: .9rem; }
+.htmx-request { opacity: .6; transition: opacity .2s; }
+footer { color: #5a6476; font-size: .9rem; }
+:focus-visible { outline: 3px solid var(--ak-accent) !important; outline-offset: 2px; }
+.form-check-input { border-color: #6b7585; }

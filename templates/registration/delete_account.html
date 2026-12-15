@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete account{% endblock %}
+{% block content %}
+<div class="col-md-7 col-lg-6">
+<h1 class="h2">Delete your account</h1>
+<p>This deletes your account, your profile and all your progress. It cannot be undone.</p>
+<form method="post" class="card p-4">{% csrf_token %}
+  <div class="mb-3"><label class="form-label" for="id_password">Confirm with your password</label>
+  <input class="form-control" type="password" name="password" id="id_password" autocomplete="current-password" required>
+  {% for error in form.password.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+  <button class="btn btn-danger" type="submit">Delete my account permanently</button>
+</form>
+<p class="mt-3"><a href="{% url 'profile_edit' %}">Cancel</a></p>
+</div>
+{% endblock %}

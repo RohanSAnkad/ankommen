@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}All steps{% endblock %}
+{% block content %}
+<p class="eyebrow mb-1">Catalogue</p>
+<h1 class="h2">All steps in the catalogue</h1>
+<p class="mb-4">These are all the steps Ankommen knows about. Your personal roadmap shows only the ones that apply to you, in the right order. {% if not user.is_authenticated %}<a href="{% url 'signup' %}">Create your roadmap</a>.{% endif %}</p>
+<div class="row g-3">
+{% for step in steps %}
+  <div class="col-md-6">
+    <div class="card h-100 p-3">
+      <h2 class="h5"><a href="{% url 'step_detail' step.slug %}">{{ step.title }}</a></h2>
+      <p class="mb-2">{{ step.summary }}</p>
+      <p class="mb-0 muted-note">For: {{ step.get_citizenship_display }} · {{ step.get_purpose_display }}{% if step.required_flag %} · {{ step.get_required_flag_display }}{% endif %}</p>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

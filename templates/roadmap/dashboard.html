@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load ankommen %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<p class="eyebrow mb-1">Dashboard</p>
+<h1 class="h2 mb-3">Welcome back</h1>
+<div class="card p-3 mb-4">
+  <div class="d-flex justify-content-between flex-wrap gap-2">
+    <h2 class="h5 mb-0">Your progress</h2>
+    <span><strong>{{ roadmap.done }}</strong> of {{ roadmap.total }} steps done ({{ roadmap.percent }}%)</span>
+  </div>
+  <div class="progress mt-2" role="progressbar" aria-label="Roadmap progress" aria-valuenow="{{ roadmap.percent }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ roadmap.percent }}%"></div>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h2 class="h4">Next actions</h2>
+    {% for item in roadmap.next_actions %}
+    <div class="card step-row status-{{ item.status }} p-3 mb-3">
+      <div class="d-flex gap-3">
+        <span class="step-num" aria-hidden="true">{{ item.number }}</span>
+        <div class="flex-grow-1">
+          <h3 class="h6 mb-1"><a href="{% url 'step_detail' item.step.slug %}">{{ item.step.title }}</a></h3>
+          <p class="mb-2 muted-note">{{ item.step.summary }}</p>
+          <span class="badge badge-status badge-{{ item.status }}">{{ item.status|status_label }}</span>
+          {% if item.plan.deadline %}<span class="ms-2">{{ item.plan.deadline|date:"j M Y" }} · {{ item.days_left|days_text }}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="card p-3"><p class="mb-0">Nothing to start right now. {% if roadmap.done == roadmap.total %}You finished every step. Welcome to Berlin!{% else %}Your remaining steps are waiting for earlier ones.{% endif %}</p></div>
+    {% endfor %}
+    <a class="btn btn-primary" href="{% url 'roadmap' %}">Open my full roadmap</a>
+  </div>
+  <div class="col-lg-5">
+    <h2 class="h4">Upcoming dates</h2>
+    <div class="card p-3 mb-3">
+      <ul class="list-unstyled mb-0">
+        {% for item in roadmap.upcoming_deadlines %}
+        <li class="d-flex justify-content-between border-bottom py-2 gap-2">
+          <span>{{ item.step.title }}</span>
+          <span class="text-nowrap"><strong>{{ item.plan.deadline|date:"j M" }}</strong> <span class="badge badge-{{ item.plan.kind.value }}">{{ item.plan.kind.value }}</span></span>
+        </li>
+        {% empty %}<li>No dates yet. Add your move-in date in your profile to calculate them.</li>{% endfor %}
+      </ul>
+    </div>
+    <a class="btn btn-outline-secondary" href="{% url 'calendar_download' %}">Add dates to my calendar (.ics)</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=LR, fontname="Inter", bgcolor="white", pad=0.3, nodesep=0.5, ranksep=1.1];
+  node  [fontname="Inter", fontsize=12, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#5B6B7A", penwidth=1.2, margin="0.18,0.10"];
+  edge  [fontname="Inter", fontsize=10, color="#5B6B7A", fontcolor="#33404D"];
+
+  newcomer [label="«actor»\nNewcomer\n(international student\nor employee)", fillcolor="#E8F1FB", color="#2E6DB4"];
+  admin    [label="«actor»\nContent admin\n(maintains steps,\nrules, sources)", fillcolor="#E8F1FB", color="#2E6DB4"];
+
+  subgraph cluster_sys {
+    label="System boundary"; fontname="Inter"; fontsize=11; style="dashed,rounded"; color="#2E6DB4";
+    sys [label="«system»\nAnkommen\nweb application\n\nprofile · roadmap · deadlines\ndocument checklists · progress\ncalendar export · admin", fillcolor="#FFFFFF", color="#2E6DB4", penwidth=2, fontsize=13];
+  }
+
+  portals  [label="«external system»\nOfficial portals\n(service.berlin.de, LEA,\nBZSt, Beitragsservice)"];
+  calendar [label="«external system»\nUser's calendar app\n(Google, Outlook, Apple)"];
+  azure    [label="«external system»\nMicrosoft Azure VM\n(hosting, Docker)"];
+  github   [label="«external system»\nGitHub\n(repository, Actions CI)"];
+
+  newcomer -> sys [label="HTTPS / web browser:\nprofile, roadmap, ticks"];
+  admin    -> sys [label="HTTPS: Django admin"];
+  sys -> portals  [label="links to official\nsource pages (no API)", style=dashed];
+  sys -> calendar [label=".ics file export", style=dashed];
+  github -> azure [label="deploy release", style=dashed];
+  azure -> sys [label="runs", style=dotted, arrowhead=none];
+}

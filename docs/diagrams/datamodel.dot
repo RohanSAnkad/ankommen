@@ -1,0 +1,21 @@
+// Data model (UML class diagram style). Render: dot -Tpng datamodel.dot -o datamodel.png
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.9];
+  node  [fontname="Helvetica", fontsize=11, shape=plain];
+  edge  [fontname="Helvetica", fontsize=10, color="#33404D", arrowhead=none];
+  user [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF"><tr><td bgcolor="#16243F"><font color="white"><b>User</b> (Django auth)</font></td></tr><tr><td align="left">username = email<br align="left"/>password (hashed)<br align="left"/></td></tr></table>>];
+  profile [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF"><tr><td bgcolor="#16243F"><font color="white"><b>Profile</b></font></td></tr><tr><td align="left">arrival_date<br align="left"/>move_in_date?<br align="left"/>citizenship: eu | non_eu<br align="left"/>purpose: study | work | other<br align="left"/>visa_expiry?<br align="left"/>has_blocked_account<br align="left"/>has_foreign_licence<br align="left"/></td></tr></table>>];
+  step [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF"><tr><td bgcolor="#A94F14"><font color="white"><b>Step</b></font></td></tr><tr><td align="left">slug, title, summary, description<br align="left"/>cost, tips, position<br align="left"/>citizenship, purpose, required_flag<br align="left"/>deadline_anchor, offset_days, kind<br align="left"/>source_url, last_verified<br align="left"/></td></tr></table>>];
+  authority [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF"><tr><td bgcolor="#A94F14"><font color="white"><b>Authority</b></font></td></tr><tr><td align="left">name, website<br align="left"/></td></tr></table>>];
+  document [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF"><tr><td bgcolor="#A94F14"><font color="white"><b>Document</b></font></td></tr><tr><td align="left">name, note, position<br align="left"/></td></tr></table>>];
+  progress [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF"><tr><td bgcolor="#2E5F9E"><font color="white"><b>StepProgress</b></font></td></tr><tr><td align="left">done_at<br align="left"/>unique(user, step)<br align="left"/></td></tr></table>>];
+  check [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF"><tr><td bgcolor="#2E5F9E"><font color="white"><b>DocumentCheck</b></font></td></tr><tr><td align="left">checked_at<br align="left"/>unique(user, document)<br align="left"/></td></tr></table>>];
+  user -> profile [taillabel="1", headlabel="0..1"];
+  user -> progress [taillabel="1", headlabel="*"];
+  user -> check [taillabel="1", headlabel="*"];
+  progress -> step [taillabel="*", headlabel="1"];
+  check -> document [taillabel="*", headlabel="1"];
+  document -> step [taillabel="*", headlabel="1"];
+  step -> authority [taillabel="*", headlabel="1"];
+  step -> step [label="depends_on *", headlabel="*", taillabel="*"];
+}

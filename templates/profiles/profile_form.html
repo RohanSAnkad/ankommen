@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{% if is_new %}Your situation{% else %}My profile{% endif %}{% endblock %}
+{% block content %}
+<div class="col-lg-8">
+<p class="eyebrow mb-1">{% if is_new %}Your profile{% else %}My profile{% endif %}</p>
+<h1 class="h2">{% if is_new %}Tell us about your situation{% else %}Change your situation{% endif %}</h1>
+<p>{% if is_new %}Five quick questions decide which steps apply to you.{% else %}Your roadmap is recalculated when you save. Steps you already ticked stay ticked.{% endif %} We do not ask for passport, visa or ID numbers.</p>
+<form method="post" class="card p-4" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}
+  <div class="mb-3{% if field.name in 'visa_expiry has_blocked_account has_foreign_licence' %} non-eu-only{% endif %}">
+    {% if field.field.widget.input_type == "checkbox" %}
+      <div class="form-check">
+        <input type="checkbox" class="form-check-input" name="{{ field.html_name }}" id="{{ field.id_for_label }}" {% if field.value %}checked{% endif %}>
+        <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      </div>
+    {% elif field.field.widget.input_type == "radio" %}
+      <fieldset><legend class="form-label fs-6 fw-semibold">{{ field.label }}</legend>
+      {% for radio in field %}<div class="form-check">{{ radio.tag }}<label class="form-check-label ms-1" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>{% endfor %}
+      </fieldset>
+    {% else %}
+      <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      <input type="date" class="form-control" style="max-width:16rem" name="{{ field.html_name }}" id="{{ field.id_for_label }}" value="{{ field.value|date:'Y-m-d'|default:field.value|default_if_none:'' }}" aria-describedby="{{ field.id_for_label }}_help">
+    {% endif %}
+    {% if field.help_text %}<div class="form-text" id="{{ field.id_for_label }}_help">{{ field.help_text }}</div>{% endif %}
+    {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+  </div>
+  {% endfor %}
+  <div><button class="btn btn-accent btn-lg" type="submit">{% if is_new %}Show my roadmap{% else %}Save and recalculate{% endif %}</button></div>
+</form>
+{% if not is_new %}<p class="mt-4"><a href="{% url 'delete_account' %}" class="link-danger">Delete my account and all my data</a></p>{% endif %}
+</div>
+<script>
+  // Show the non-EU questions only to non-EU citizens. Without JavaScript all fields stay visible.
+  document.addEventListener("DOMContentLoaded", function () {
+    const radios = document.querySelectorAll("input[name=citizenship]");
+    const update = function () {
+      const nonEu = document.querySelector("input[name=citizenship]:checked")?.value !== "eu";
+      document.querySelectorAll(".non-eu-only").forEach(function (el) { el.hidden = !nonEu; });
+    };
+    radios.forEach(function (r) { r.addEventListener("change", update); });
+    update();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,12 @@
+.git
+.github
+.env
+*.sqlite3
+staticfiles
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+docs

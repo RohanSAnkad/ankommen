@@ -1,0 +1,40 @@
+// UML component diagram (building block view, level 1). Render: dot -Tpng components.dot -o components.png
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.6, newrank=true];
+  node  [fontname="Helvetica", fontsize=12, shape=component, style="filled", fillcolor="#FFFFFF", color="#33404D", penwidth=1.2, margin="0.18,0.10"];
+  edge  [fontname="Helvetica", fontsize=10, color="#33404D", fontcolor="#33404D", style=dashed, arrowhead=vee];
+
+  subgraph cluster_sys { label="«system» Ankommen (Django project, Docker container 'web')"; fontname="Helvetica-Bold"; fontsize=12; style="rounded"; color="#2E5F9E";
+    subgraph cluster_ui { label="Presentation"; fontname="Helvetica"; fontsize=11; style="rounded,filled"; fillcolor="#EEF5EC"; color="#5E9A53";
+      templates [label="Templates + HTMX\n(pages, fragments)"];
+      admin [label="Django admin"];
+    }
+    subgraph cluster_apps { label="Application (Django apps)"; fontname="Helvetica"; fontsize=11; style="rounded,filled"; fillcolor="#EAF1FA"; color="#2E5F9E";
+      accounts [label="accounts"];
+      profiles [label="profiles"];
+      roadmap [label="roadmap\n(views, services,\nprogress)"];
+      calendar [label="calendar_export"];
+      catalog [label="catalog\n(steps, documents,\nseed command)"];
+    }
+    subgraph cluster_domain { label="Domain (pure Python)"; fontname="Helvetica"; fontsize=11; style="rounded,filled"; fillcolor="#FBF3E6"; color="#C98A1B";
+      domain [label="domain\nRuleEvaluator · DependencyResolver\nDeadlineCalculator"];
+    }
+    orm [label="Django ORM"];
+  }
+  db [label="PostgreSQL 17\n(container 'db')", shape=cylinder, fillcolor="#F3EEF8", color="#7E57A6"];
+
+  templates -> accounts [label="«use»"];
+  templates -> profiles [label="«use»"];
+  templates -> roadmap [label="«use»"];
+  templates -> calendar [label="«use»"];
+  admin -> catalog [label="«use»"];
+  roadmap -> profiles [label="«use»"];
+  roadmap -> catalog [label="«use»"];
+  roadmap -> domain [label="«use»"];
+  calendar -> roadmap [label="«use»"];
+  catalog -> domain [label="«use» (StepSpec,\ncycle check)"];
+  profiles -> domain [label="«use»\n(NewcomerProfile)"];
+  accounts -> orm; profiles -> orm; roadmap -> orm; catalog -> orm;
+  orm -> db [label="SQL (psycopg)", style=solid];
+  {rank=same; accounts; profiles; roadmap; calendar; catalog;}
+}

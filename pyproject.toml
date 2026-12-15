@@ -1,0 +1,23 @@
+[project]
+name = "ankommen"
+version = "1.0.0"
+description = "A personal roadmap through Berlin's bureaucracy for international newcomers."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings_test"
+python_files = ["test_*.py"]
+addopts = "-q"
+filterwarnings = ["ignore:No directory at:UserWarning"]
+
+[tool.coverage.run]
+source = ["domain", "accounts", "profiles", "catalog", "roadmap", "calendar_export"]
+omit = ["*/migrations/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]

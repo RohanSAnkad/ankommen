@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Your start in Berlin, step by step{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+  <p class="eyebrow" style="color:#f0a86a">For international students and employees</p>
+  <h1 class="display-5 fw-bold">Your start in Berlin, in the right order.</h1>
+  <p class="lead col-lg-8">Anmeldung, tax ID, health insurance, residence permit: Ankommen shows which steps apply to you, what each one needs, and the date you have to finish it by.</p>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <a class="btn btn-accent btn-lg" href="{% url 'signup' %}">Create my roadmap</a>
+    <a class="btn btn-outline-light btn-lg" href="{% url 'step_list' %}">Browse all {{ step_count }} steps</a>
+  </div>
+</section>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card h-100 p-3"><h2 class="h5">Only what applies to you</h2><p class="mb-0">Answer five questions. EU and non-EU citizens, students and employees get different plans.</p></div></div>
+  <div class="col-md-4"><div class="card h-100 p-3"><h2 class="h5">In the order that works</h2><p class="mb-0">Steps that depend on others stay locked until those are done, so you never queue for an appointment too early.</p></div></div>
+  <div class="col-md-4"><div class="card h-100 p-3"><h2 class="h5">With real deadlines</h2><p class="mb-0">The 14-day Anmeldung limit and other dates are calculated for you and can be added to your calendar.</p></div></div>
+</div>
+{% endblock %}

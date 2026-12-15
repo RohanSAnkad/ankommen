@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="col-md-6 col-lg-5">
+<h1 class="h2">Log in</h1>
+<form method="post" class="card p-4">{% csrf_token %}
+  {% if form.errors %}<div class="alert alert-danger" role="alert">Email address or password is not correct.</div>{% endif %}
+  <div class="mb-3"><label class="form-label" for="id_username">Email address</label><input class="form-control" type="email" name="username" id="id_username" autocomplete="username" required autofocus value="{{ form.username.value|default_if_none:'' }}"></div>
+  <div class="mb-3"><label class="form-label" for="id_password">Password</label><input class="form-control" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn btn-primary" type="submit">Log in</button>
+</form>
+<p class="mt-3">New here? <a href="{% url 'signup' %}">Create your roadmap</a>.</p>
+</div>
+{% endblock %}
