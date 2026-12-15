@@ -11,7 +11,7 @@ Sciences, by Rohan Somashekhar Ankad.
 
 | | |
 |---|---|
-| Live application | https://ankommen-rohan.germanywestcentral.cloudapp.azure.com |
+| Live application | https://ankommen-rohan.spaincentral.cloudapp.azure.com |
 | Demo login | `demo@ankommen.example` / `Berlin-Demo-2027` (shared demo account, reset on every deployment) |
 | Version | 1.0.0 (see [CHANGELOG](CHANGELOG.md)) |
 | Stack | Python 3.12, Django 5.2 LTS, PostgreSQL 17, HTMX, Bootstrap 5, Docker Compose, Caddy |

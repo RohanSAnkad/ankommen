@@ -17,9 +17,9 @@ In the Azure portal: **Create a resource → Virtual machine**.
 |---|---|
 | Resource group | Create new: `ankommen-rg` |
 | Virtual machine name | `ankommen-vm` |
-| Region | `(Europe) Germany West Central` (any EU region works) |
+| Region | `(Europe) Spain Central` (Azure for Students only allows some regions; see Troubleshooting) |
 | Image | `Ubuntu Server 24.04 LTS - x64 Gen2` |
-| Size | `Standard_B2ats_v2` (free-eligible); if not offered, `Standard_B1s` |
+| Size | `Standard_B2ats_v2` (free-eligible, 2 vCPUs, 1 GiB) |
 | Authentication type | SSH public key; username `azureuser`; key pair name `ankommen-vm_key` |
 | Public inbound ports | Allow selected ports: **SSH (22), HTTP (80), HTTPS (443)** |
 | OS disk | Standard SSD, default size |
@@ -31,7 +31,7 @@ In the Azure portal: **Create a resource → Virtual machine**.
 Open the VM → **Overview → Public IP address** (click the address) → **Configuration** →
 **DNS name label**: `ankommen-rohan` → **Save**.
 
-The full name is shown there, for example `ankommen-rohan.germanywestcentral.cloudapp.azure.com`.
+The full name is shown there, for example `ankommen-rohan.spaincentral.cloudapp.azure.com`.
 This guide calls it `<FQDN>`.
 
 ## 4. Connect with SSH
@@ -120,4 +120,6 @@ The containers restart automatically after a VM reboot (`restart: unless-stopped
 | Caddy log: certificate error | `SITE_ADDRESS` must be exactly the DNS name, and port 80 must be reachable from the internet. |
 | "Bad Request (400)" | The DNS name is missing in `DJANGO_ALLOWED_HOSTS`. Fix `.env`, then `docker compose up -d`. |
 | "CSRF verification failed" when logging in | `DJANGO_CSRF_TRUSTED_ORIGINS` must be `https://<FQDN>`. |
+| Validation fails with "RequestDisallowedByAzure" | The subscription only allows certain regions. Find them in Cloud Shell with `az policy assignment list --query "[].parameters" -o json` and pick one of them. |
+| Size "not available" | Try `Standard_B2ats_v2` and `Standard_B1s` in each allowed region. |
 | Build is killed (out of memory) | Make sure the swap file from step 5 is active: `free -h`. |
