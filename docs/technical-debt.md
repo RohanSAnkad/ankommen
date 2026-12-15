@@ -8,5 +8,5 @@
 | TD4 | No email reminders (US14) and no password-reset email, because no mail server is configured. | Users must open the app to see due dates; a forgotten password needs the admin. | Add an email provider (SMTP) and Django's password-reset views; reminders via a scheduled command. |
 | TD5 | Single VM with one database container, backups not automated. | A VM failure loses data since the last manual backup. | Nightly `pg_dump` to Azure Blob Storage, or Azure Database for PostgreSQL. |
 | TD6 | The roadmap is computed on every request (14 steps, a few queries). | Fine for the current size; would need caching for thousands of steps. | Cache the ordered catalogue per catalogue version. |
-| TD7 | NF1 (usability test) and NF2 (load test) are measured manually, not in CI. | Regressions are noticed late. | Add a Locust load test and a Playwright end-to-end test to CI. |
+| TD7 | The load test (`scripts/load_test.py`) and the usability test (NF1) run manually, not in CI. | Performance or usability regressions are noticed late. | Run the load test in the CI end-to-end job and add Playwright browser tests. |
 | TD8 | Only Berlin is supported. | Not usable in other cities. | The domain layer is city-independent; a `city` field on steps and profiles would be enough. |

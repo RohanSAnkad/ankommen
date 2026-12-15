@@ -117,6 +117,12 @@ pytest --cov              # 43 tests: unit, integration and acceptance
 ruff check . && ruff format --check .
 ```
 
+Load test for NF2 (20 concurrent users, standard library only):
+
+```bash
+python scripts/load_test.py --base http://localhost --password <demo password>
+```
+
 Tests use SQLite by default and PostgreSQL when `DATABASE_URL` is set. GitHub Actions
 ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs on every push:
 
