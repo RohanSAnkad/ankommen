@@ -11,7 +11,7 @@ Sciences, by Rohan Somashekhar Ankad.
 
 | | |
 |---|---|
-| Live application | Moving from Azure to Render and Neon; the new link follows here |
+| Live application | https://ankommen.onrender.com (sleeps when unused, the first visit can take about a minute) |
 | Demo login | `demo@ankommen.example` / `Berlin-Demo-2027` (shared demo account, reset on every start) |
 | Version | 1.0.0 (see [CHANGELOG](CHANGELOG.md)) |
 | Stack | Python 3.12, Django 5.2 LTS, PostgreSQL 17, HTMX, Bootstrap 5, Docker Compose, Caddy, Render, Neon |
