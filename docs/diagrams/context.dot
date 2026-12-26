@@ -13,13 +13,13 @@ digraph G {
 
   portals  [label="«external system»\nOfficial portals\n(service.berlin.de, LEA,\nBZSt, Beitragsservice)"];
   calendar [label="«external system»\nUser's calendar app\n(Google, Outlook, Apple)"];
-  azure    [label="«external system»\nMicrosoft Azure VM\n(hosting, Docker)"];
+  hosting  [label="«external system»\nRender and Neon\n(web hosting, database)"];
   github   [label="«external system»\nGitHub\n(repository, Actions CI)"];
 
   newcomer -> sys [label="HTTPS / web browser:\nprofile, roadmap, ticks"];
   admin    -> sys [label="HTTPS: Django admin"];
   sys -> portals  [label="links to official\nsource pages (no API)", style=dashed];
   sys -> calendar [label=".ics file export", style=dashed];
-  github -> azure [label="deploy release", style=dashed];
-  azure -> sys [label="runs", style=dotted, arrowhead=none];
+  github -> hosting [label="deploy release", style=dashed];
+  hosting -> sys [label="runs", style=dotted, arrowhead=none];
 }

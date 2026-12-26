@@ -34,7 +34,7 @@ Stakeholders: newcomers (users), content admin, tutor (reviewer), developer.
 | Content admin | Browser over HTTPS: Django admin |
 | Official portals | Hyperlinks to source pages (no data exchange) |
 | Calendar apps | `.ics` file (RFC 5545) |
-| GitHub, Azure | Source code, CI, hosting |
+| GitHub, Render, Neon | Source code and CI, web hosting, database hosting |
 
 ## 4. Solution strategy
 
@@ -95,6 +95,12 @@ normally and redirects.
 
 ## 7. Deployment view
 
+**Public site.** Render runs the `web` image in Frankfurt and terminates HTTPS. The database is a Neon PostgreSQL
+project in the same city, reached over TLS with the connection string in `DATABASE_URL`. `render.yaml` describes
+the service. Guide: [deployment-render-neon.md](deployment-render-neon.md).
+
+**Docker Compose** (laptop, CI or any Linux server) runs everything on one host:
+
 ![Deployment](diagrams/deployment.png)
 
 | Container | Image | Networks | Notes |
@@ -103,8 +109,8 @@ normally and redirects.
 | `web` | built from `Dockerfile` (`python:3.12-slim`) | backend, frontend | Runs as non-root user; entrypoint migrates, seeds, creates admin and demo user; health check `/health/` |
 | `caddy` | `caddy:2.10-alpine` | frontend | Ports 80 and 443; certificate for `SITE_ADDRESS` |
 
-The backend network is internal, so the database has no route to the internet and is not published on the host.
-Installation: [deployment-azure.md](deployment-azure.md).
+In the Compose setup the backend network is internal, so the database has no route to the internet and is not published on the host.
+Installation on a server: [deployment-azure.md](deployment-azure.md).
 
 ## 8. Cross-cutting concepts
 
@@ -132,6 +138,7 @@ Installation: [deployment-azure.md](deployment-azure.md).
 | 6 | Caddy as reverse proxy | Nginx + Certbot | Automatic certificates and renewal in a two-line configuration. |
 | 7 | Azure VM with Docker Compose | Azure App Service, Render | Task requires a docker-compose deployment; Azure for Students credit; always on. |
 | 8 | Vendored Bootstrap and HTMX | CDN links | No third-party requests (privacy), works offline in development, versions pinned. |
+| 9 | Render and Neon for the public site (replaces 7 for hosting) | Azure VM, Render's own PostgreSQL | Free without an expiring credit, no server to maintain; Render's free database expires, Neon's does not. Accepted drawback: slow first request after a sleep. Compose stays the local and self-hosted setup. |
 
 ## 10. Quality requirements
 

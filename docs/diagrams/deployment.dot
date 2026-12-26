@@ -4,7 +4,7 @@ digraph G {
   node  [fontname="Helvetica", fontsize=12, shape=box3d, style="filled", fillcolor="#FFFFFF", color="#33404D", margin="0.15,0.1"];
   edge  [fontname="Helvetica", fontsize=10, color="#33404D"];
   browser [label="«device»\nUser's browser\n(desktop or phone)", fillcolor="#E8F1FB"];
-  subgraph cluster_vm { label="«node» Microsoft Azure VM · Ubuntu 24.04 · Docker Engine"; fontname="Helvetica-Bold"; fontsize=12; style="rounded"; color="#2E5F9E";
+  subgraph cluster_vm { label="«node» Docker host (laptop, CI or Linux server)"; fontname="Helvetica-Bold"; fontsize=12; style="rounded"; color="#2E5F9E";
     subgraph cluster_front { label="network: frontend"; fontname="Helvetica"; fontsize=10; style="dashed"; color="#8A94A6";
       caddy [label="«container» caddy\nCaddy 2.10\nports 80, 443\nLet's Encrypt TLS"];
     }

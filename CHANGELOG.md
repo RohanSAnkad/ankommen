@@ -3,6 +3,14 @@
 All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/);
 each release is a Git tag (`v1.0.0`).
 
+## [Unreleased]
+
+### Changed
+- The public site moves from an Azure virtual machine to Render (web) and Neon (PostgreSQL), described in
+  `render.yaml` and `docs/deployment-render-neon.md`.
+- Database connections are checked before reuse, because Neon closes them when it scales to zero.
+- The number of Gunicorn workers is set with `WEB_CONCURRENCY` (default 3).
+
 ## [1.0.0] – Release for the portfolio submission
 
 ### Added
