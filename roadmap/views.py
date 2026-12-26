@@ -8,14 +8,19 @@ from catalog.models import Document, Step
 from domain import CycleError
 
 from .models import DocumentCheck, StepProgress
-from .services import build_user_roadmap
+from .services import build_example_roadmap, build_user_roadmap
 
 
 def home(request):
     """Landing page; signed-in users go straight to their dashboard."""
     if request.user.is_authenticated:
         return redirect("dashboard")
-    return render(request, "roadmap/home.html", {"step_count": Step.objects.count()})
+    try:
+        example = build_example_roadmap()
+    except CycleError:
+        example = None  # the page still works without the example
+    steps = Step.objects.select_related("authority").all()
+    return render(request, "roadmap/home.html", {"steps": steps, "example": example})
 
 
 def health(request):

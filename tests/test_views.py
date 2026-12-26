@@ -118,7 +118,7 @@ def test_step_detail_shows_source_documents_and_cost(client, catalog):
 def test_public_step_list(client, catalog):
     response = client.get(reverse("step_list"))
     assert response.status_code == 200
-    assert response.content.decode().count('class="card h-100 p-3"') == Step.objects.count()
+    assert response.content.decode().count('class="catalog-row"') == Step.objects.count()
 
 
 # ------------------------------------------------------------------- US07 progress
@@ -218,6 +218,21 @@ def test_health_endpoint(client):
 
 def test_home_redirects_logged_in_user(logged_in):
     assert logged_in.get(reverse("home")).url == reverse("dashboard")
+
+
+def test_home_shows_example_plan_and_catalogue(client, catalog):
+    body = client.get(reverse("home")).content.decode()
+    assert "Example plan" in body and "2 of 9 steps done" in body
+    assert body.count('class="catalog-row"') == Step.objects.count()
+
+
+def test_home_works_without_a_usable_catalogue(client, db, catalog):
+    first, second = Step.objects.all()[:2]
+    first.depends_on.add(second)
+    second.depends_on.add(first)
+    assert "Example plan" not in client.get(reverse("home")).content.decode()
+    Step.objects.all().delete()
+    assert client.get(reverse("home")).status_code == 200
 
 
 def test_demo_user_command(db, catalog, monkeypatch):

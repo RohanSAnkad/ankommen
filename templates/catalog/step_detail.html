@@ -2,42 +2,40 @@
 {% load ankommen %}
 {% block title %}{{ step.title }}{% endblock %}
 {% block content %}
-<nav aria-label="breadcrumb"><ol class="breadcrumb">
-  {% if item %}<li class="breadcrumb-item"><a href="{% url 'roadmap' %}">My roadmap</a></li>{% else %}<li class="breadcrumb-item"><a href="{% url 'step_list' %}">All steps</a></li>{% endif %}
-  <li class="breadcrumb-item active" aria-current="page">{{ step.title }}</li>
-</ol></nav>
-<div class="row g-4">
+<a class="back-link" href="{% if item %}{% url 'roadmap' %}{% else %}{% url 'step_list' %}{% endif %}">{% include "icons/back.html" %} {% if item %}My roadmap{% else %}All steps{% endif %}</a>
+<div class="row gy-5 gx-lg-5">
   <div class="col-lg-8">
-    <h1 class="h2">{{ step.title }}</h1>
-    <p class="lead">{{ step.summary }}</p>
+    <h1>{{ step.title }}</h1>
+    <p class="lead mb-4">{{ step.summary }}</p>
     {% if item %}
-    <div class="card step-row status-{{ item.status }} p-3 mb-3">
-      <p class="mb-1"><span class="badge badge-status badge-{{ item.status }}">{{ item.status|status_label }}</span>
-      {% if item.plan.deadline %}<strong class="ms-2">{{ item.plan.deadline|date:"l, j F Y" }}</strong> <span class="badge badge-{{ item.plan.kind.value }}">{{ item.plan.kind.value }}</span>{% if item.status != "done" %} · {{ item.days_left|days_text }}{% endif %}{% endif %}</p>
-      {% if step.deadline_note %}<p class="mb-0 muted-note">{{ step.deadline_note }}</p>{% endif %}
-      {% if item.blocked_by_titles %}<p class="mb-0 mt-2">First finish: {{ item.blocked_by_titles|join:", " }}</p>{% endif %}
+    <div class="deadline status-{{ item.status }}">
+      <span class="status status-{{ item.status }}">{{ item.status|status_label }}</span>
+      {% if item.plan.deadline %}<p class="deadline-date">{{ item.plan.deadline|date:"l, j F Y" }}</p>
+      <p>{% if item.plan.kind.value == "legal" %}Legal deadline{% else %}Recommended date{% endif %}{% if item.status != "done" %}, {{ item.days_left|days_text }}{% endif %}</p>{% endif %}
+      {% if step.deadline_note %}<p class="muted small-text mt-2">{{ step.deadline_note }}</p>{% endif %}
+      {% if item.blocked_by_titles %}<p class="mt-2">First finish: {{ item.blocked_by_titles|join:", " }}</p>{% endif %}
     </div>
-    {% elif step.deadline_note %}<p class="muted-note">{{ step.deadline_note }}</p>{% endif %}
-    <h2 class="h5">What to do</h2>
-    <p>{{ step.description }}</p>
-    {% if step.tips %}<div class="alert alert-light border"><strong>Tip:</strong> {{ step.tips }}</div>{% endif %}
+    {% elif step.deadline_note %}<div class="deadline"><p>{{ step.deadline_note }}</p></div>{% endif %}
+    <h2 class="section-title">What to do</h2>
+    <p class="prose">{{ step.description }}</p>
+    {% if step.tips %}<div class="tip">{% include "icons/info.html" %}<div><strong>Tip:</strong> {{ step.tips }}</div></div>{% endif %}
     {% if documents %}
-    <h2 class="h5">What to bring</h2>
-    <ul class="list-group mb-3">
+    <h2 class="section-title">What to bring</h2>
+    <ul class="docs panel">
       {% for doc in documents %}{% if doc.id in checked_ids %}{% include "catalog/_document.html" with checked=True %}{% else %}{% include "catalog/_document.html" with checked=False %}{% endif %}{% endfor %}
     </ul>
     {% endif %}
     {% if item and not item.blocked_by_titles %}
     <form method="post" action="{% url 'toggle_step' step.slug %}">{% csrf_token %}
       <input type="hidden" name="next" value="{% url 'step_detail' step.slug %}">
-      {% if item.status == "done" %}<button class="btn btn-outline-secondary" type="submit">Mark as not done</button>{% else %}<button class="btn btn-primary" type="submit">Mark this step as done</button>{% endif %}
+      {% if item.status == "done" %}<button class="btn btn-quiet btn-lg" type="submit">Mark as not done</button>{% else %}<button class="btn btn-primary btn-lg" type="submit">Mark this step as done</button>{% endif %}
     </form>
     {% endif %}
   </div>
   <aside class="col-lg-4">
-    <div class="card p-3">
-      <h2 class="h6 eyebrow">Facts</h2>
-      <dl class="mb-0">
+    <div class="panel panel-body">
+      <h2 class="section-title">Facts</h2>
+      <dl class="facts mb-0">
         <dt>Where</dt><dd>{% if step.authority.website %}<a href="{{ step.authority.website }}" rel="noopener">{{ step.authority.name }}</a>{% else %}{{ step.authority.name }}{% endif %}</dd>
         <dt>Cost</dt><dd>{{ step.cost }}</dd>
         <dt>Applies to</dt><dd>{{ step.get_citizenship_display }}, {{ step.get_purpose_display|lower }}{% if step.required_flag %}, {{ step.get_required_flag_display|lower }}{% endif %}</dd>
