@@ -1,18 +1,23 @@
 {% extends "base.html" %}
 {% block title %}All steps{% endblock %}
 {% block content %}
-<p class="eyebrow mb-1">Catalogue</p>
-<h1 class="h2">All steps in the catalogue</h1>
-<p class="mb-4">These are all the steps Ankommen knows about. Your personal roadmap shows only the ones that apply to you, in the right order. {% if not user.is_authenticated %}<a href="{% url 'signup' %}">Create your roadmap</a>.{% endif %}</p>
-<div class="row g-3">
-{% for step in steps %}
-  <div class="col-md-6">
-    <div class="card h-100 p-3">
-      <h2 class="h5"><a href="{% url 'step_detail' step.slug %}">{{ step.title }}</a></h2>
-      <p class="mb-2">{{ step.summary }}</p>
-      <p class="mb-0 muted-note">For: {{ step.get_citizenship_display }} · {{ step.get_purpose_display }}{% if step.required_flag %} · {{ step.get_required_flag_display }}{% endif %}</p>
-    </div>
+<div class="page-head">
+  <div>
+    <h1>All steps in the catalogue</h1>
+    <p class="lead">These are all the steps Ankommen knows about. Your personal roadmap shows only the ones that apply to you, in the right order.</p>
   </div>
-{% endfor %}
+  {% if not user.is_authenticated %}<a class="btn btn-primary" href="{% url 'signup' %}">Create my roadmap</a>{% endif %}
 </div>
+<ul class="catalog">
+{% for step in steps %}
+  <li class="catalog-row">
+    <div>
+      <h2><a href="{% url 'step_detail' step.slug %}">{{ step.title }}</a></h2>
+      <p>{{ step.summary }}</p>
+    </div>
+    <p class="catalog-who">{% if step.citizenship != "any" or step.purpose == "any" %}{{ step.get_citizenship_display }}{% if step.purpose != "any" %}, {{ step.get_purpose_display|lower }}{% endif %}{% else %}{{ step.get_purpose_display }}{% endif %}{% if step.required_flag %}<br>{{ step.get_required_flag_display }}{% endif %}</p>
+    {% include "icons/chevron.html" %}
+  </li>
+{% endfor %}
+</ul>
 {% endblock %}

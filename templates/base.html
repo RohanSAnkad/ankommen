@@ -5,52 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ankommen: your personal roadmap through Berlin's bureaucracy.">
   <title>{% block title %}Ankommen{% endblock %} · Ankommen</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/mark.svg' %}">
+  <link rel="preload" as="font" type="font/woff2" href="{% static 'fonts/instrument-sans.woff2' %}" crossorigin>
   <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 <a class="visually-hidden-focusable" href="#main">Skip to content</a>
-<nav class="navbar navbar-expand-md navbar-dark" aria-label="Main navigation">
+<nav class="navbar navbar-expand-md" aria-label="Main navigation">
   <div class="container">
-    <a class="navbar-brand" href="{% url 'home' %}">Ankommen</a>
+    <a class="navbar-brand" href="{% url 'home' %}"><img src="{% static 'img/mark.svg' %}" width="28" height="28" alt="">Ankommen</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav me-auto">
         {% if user.is_authenticated %}
-        <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'roadmap' %}">My roadmap</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == "dashboard" %} aria-current="page"{% endif %}>Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'roadmap' %}"{% if request.resolver_match.url_name == "roadmap" %} aria-current="page"{% endif %}>My roadmap</a></li>
         {% endif %}
-        <li class="nav-item"><a class="nav-link" href="{% url 'step_list' %}">All steps</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'step_list' %}"{% if request.resolver_match.url_name == "step_list" %} aria-current="page"{% endif %}>All steps</a></li>
       </ul>
       <ul class="navbar-nav">
         {% if user.is_authenticated %}
-        <li class="nav-item"><a class="nav-link" href="{% url 'profile_edit' %}">My profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'profile_edit' %}"{% if request.resolver_match.url_name == "profile_edit" %} aria-current="page"{% endif %}>My profile</a></li>
         {% if user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Admin</a></li>{% endif %}
         <li class="nav-item">
           <form method="post" action="{% url 'logout' %}">{% csrf_token %}
-            <button class="btn btn-link nav-link" type="submit">Log out</button>
+            <button class="nav-link w-100 border-0 bg-transparent" type="submit">Log out</button>
           </form>
         </li>
         {% else %}
-        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
-        <li class="nav-item"><a class="btn btn-accent ms-md-2" href="{% url 'signup' %}">Start my roadmap</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}"{% if request.resolver_match.url_name == "login" %} aria-current="page"{% endif %}>Log in</a></li>
+        <li class="nav-item"><a class="btn btn-primary btn-sm ms-md-2" href="{% url 'signup' %}">Start my roadmap</a></li>
         {% endif %}
       </ul>
     </div>
   </div>
 </nav>
-<main id="main" class="container py-4">
-  {% for message in messages %}
-  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %}" role="status">{{ message }}</div>
-  {% endfor %}
-  {% block content %}{% endblock %}
+<main id="main">
+  {% if messages %}
+  <div class="container pt-4">
+    {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} mb-2" role="status">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% block main %}<div class="container page">{% block content %}{% endblock %}</div>{% endblock %}
 </main>
-<footer class="container py-4 border-top">
-  <p class="mb-1">Ankommen gives orientation, not legal advice. Every step links to its official source; please check it before your appointment.</p>
-  <p class="mb-0">A student project for IU International University (Project: Software Engineering, DLMCSPSE01).</p>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <p class="mb-1">Ankommen gives orientation, not legal advice. Every step links to its official source; please check it before your appointment.</p>
+      <p>A student project for IU International University (Project: Software Engineering, DLMCSPSE01).</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="{% url 'step_list' %}">All steps</a>
+      <a href="https://github.com/RohanSAnkad/ankommen" rel="noopener">Source code</a>
+    </nav>
+  </div>
 </footer>
 <script src="{% static 'vendor/bootstrap.bundle.min.js' %}" defer></script>
 </body>

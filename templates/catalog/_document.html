@@ -1,11 +1,14 @@
-<li class="list-group-item d-flex gap-2 align-items-start" id="doc-{{ doc.id }}">
+<li class="doc" id="doc-{{ doc.id }}">
   {% if user.is_authenticated %}
-  <form method="post" action="{% url 'toggle_document' doc.id %}" hx-post="{% url 'toggle_document' doc.id %}" hx-target="#doc-{{ doc.id }}" hx-swap="outerHTML" class="d-flex gap-2 align-items-start w-100">
+  <form method="post" action="{% url 'toggle_document' doc.id %}" hx-post="{% url 'toggle_document' doc.id %}" hx-target="#doc-{{ doc.id }}" hx-swap="outerHTML">
     {% csrf_token %}<input type="hidden" name="next" value="{% url 'step_detail' doc.step.slug %}">
-    <button type="submit" class="btn btn-sm {% if checked %}btn-success{% else %}btn-outline-secondary{% endif %}" aria-pressed="{% if checked %}true{% else %}false{% endif %}">{% if checked %}Ready{% else %}Not ready{% endif %}</button>
-    <span><span class="visually-hidden">Document: </span>{{ doc.name }}{% if doc.note %}<br><span class="muted-note">{{ doc.note }}</span>{% endif %}</span>
+    <button type="submit" id="doc-toggle-{{ doc.id }}" class="doc-toggle" aria-pressed="{% if checked %}true{% else %}false{% endif %}">
+      <span class="doc-box">{% include "icons/check.html" %}</span>
+      <span class="doc-name"><span class="visually-hidden">Document: </span>{{ doc.name }}{% if doc.note %}<small>{{ doc.note }}</small>{% endif %}</span>
+      <span class="doc-state">{% if checked %}Ready{% else %}Not ready{% endif %}</span>
+    </button>
   </form>
   {% else %}
-  <span>{{ doc.name }}{% if doc.note %}<br><span class="muted-note">{{ doc.note }}</span>{% endif %}</span>
+  <span class="doc-name">{{ doc.name }}{% if doc.note %}<small>{{ doc.note }}</small>{% endif %}</span>
   {% endif %}
 </li>

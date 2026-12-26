@@ -113,7 +113,7 @@ python manage.py runserver
 ## Tests and quality checks
 
 ```bash
-pytest --cov              # 47 tests: unit, integration and acceptance
+pytest --cov              # 49 tests: unit, integration and acceptance
 ruff check . && ruff format --check .
 ```
 
@@ -188,6 +188,7 @@ server: [docs/deployment-azure.md](docs/deployment-azure.md).
 | [dj-database-url](https://github.com/jazzband/dj-database-url) | 2.3 | BSD-3-Clause | Database settings from one URL |
 | [Bootstrap](https://getbootstrap.com/) | 5.3.8 | MIT | Responsive, accessible UI components (vendored in `static/vendor`) |
 | [htmx](https://htmx.org/) | 2.0.7 | Zero-Clause BSD | Instant ticking without a JavaScript framework (vendored) |
+| [Instrument Sans](https://github.com/Instrument/instrument-sans) | Fontsource 6.0.0 | OFL-1.1 | Typeface (self-hosted in `static/fonts`) |
 | [PostgreSQL](https://www.postgresql.org/) | 17 | PostgreSQL Licence | Database (Docker image) |
 | [Caddy](https://caddyserver.com/) | 2.10 | Apache-2.0 | Reverse proxy with automatic HTTPS (Docker image) |
 | [pytest](https://pytest.org/), pytest-django, pytest-cov | 9.2 / 4.14 / 7.1 | MIT | Tests and coverage |

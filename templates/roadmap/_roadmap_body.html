@@ -1,39 +1,35 @@
 {% load ankommen %}
-<div class="card p-3 mb-3">
-  <span><strong>{{ roadmap.done }}</strong> of {{ roadmap.total }} steps done</span>
-  <div class="progress mt-2" role="progressbar" aria-label="Roadmap progress" aria-valuenow="{{ roadmap.percent }}" aria-valuemin="0" aria-valuemax="100">
-    <div class="progress-bar" style="width: {{ roadmap.percent }}%"></div>
-  </div>
-</div>
-<ol class="list-unstyled">
+<div class="progress-block">{% include "roadmap/_progress.html" %}</div>
+<ol class="steps panel">
 {% for item in roadmap.items %}
-  <li class="card step-row status-{{ item.status }} p-3 mb-3">
-    <div class="d-flex gap-3 align-items-start">
-      <span class="step-num" aria-hidden="true">{{ item.number }}</span>
-      <div class="flex-grow-1">
-        <div class="d-flex justify-content-between flex-wrap gap-2">
-          <h2 class="h5 mb-1"><a href="{% url 'step_detail' item.step.slug %}">{{ item.step.title }}</a></h2>
-          <span class="badge badge-status badge-{{ item.status }} align-self-start">{{ item.status|status_label }}</span>
-        </div>
-        <p class="mb-2">{{ item.step.summary }}</p>
-        <p class="mb-2 muted-note">
-          {{ item.step.authority.name }}
-          {% if item.plan.deadline %} · <strong>{{ item.plan.deadline|date:"j M Y" }}</strong> ({{ item.plan.kind.value }}{% if item.status != "done" %}, {{ item.days_left|days_text }}{% endif %}){% endif %}
-          {% if item.documents %} · {{ item.documents_done }}/{{ item.documents|length }} documents ready{% endif %}
-        </p>
-        {% if item.blocked_by_titles %}
-        <p class="mb-2 muted-note">First finish: {{ item.blocked_by_titles|join:", " }}</p>
-        {% else %}
-        <form method="post" action="{% url 'toggle_step' item.step.slug %}" hx-post="{% url 'toggle_step' item.step.slug %}" hx-target="#roadmap-body" hx-swap="innerHTML">
-          {% csrf_token %}<input type="hidden" name="next" value="{% url 'roadmap' %}">
-          {% if item.status == "done" %}
-          <button class="btn btn-sm btn-outline-secondary" type="submit">Mark as not done</button>
-          {% else %}
-          <button class="btn btn-sm btn-primary" type="submit">Mark as done</button>
-          {% endif %}
-        </form>
-        {% endif %}
+  <li class="step status-{{ item.status }}">
+    <span class="step-num" aria-hidden="true">{% if item.status == "done" %}{% include "icons/check.html" %}{% else %}{{ item.number }}{% endif %}</span>
+    <div>
+      <div class="step-title">
+        <h2><a href="{% url 'step_detail' item.step.slug %}">{{ item.step.title }}</a></h2>
+        <span class="status status-{{ item.status }}">{{ item.status|status_label }}</span>
       </div>
+      {% if item.status != "done" %}
+      <p>{{ item.step.summary }}</p>
+      <p class="step-meta">{{ item.step.authority.name }}{% if item.documents %} · {{ item.documents_done }} of {{ item.documents|length }} document{{ item.documents|length|pluralize }} ready{% endif %}</p>
+      {% if item.blocked_by_titles %}<p class="step-meta">First finish: {{ item.blocked_by_titles|join:", " }}</p>{% endif %}
+      {% endif %}
+    </div>
+    <div class="step-date">
+      {% if item.plan.deadline and item.status != "done" %}
+      <strong>{{ item.plan.deadline|date:"j M Y" }}</strong>
+      <span>{{ item.days_left|days_text|capfirst }}</span>
+      <span{% if item.plan.kind.value == "legal" %} class="is-legal"{% endif %}>{% if item.plan.kind.value == "legal" %}Legal deadline{% else %}Recommended{% endif %}</span>
+      {% endif %}
+    </div>
+    <div class="step-action">
+      {% if not item.blocked_by_titles %}
+      <form method="post" action="{% url 'toggle_step' item.step.slug %}" hx-post="{% url 'toggle_step' item.step.slug %}" hx-target="#roadmap-body" hx-swap="innerHTML">
+        {% csrf_token %}<input type="hidden" name="next" value="{% url 'roadmap' %}">
+        {# The id lets htmx keep the keyboard focus on this button after the swap. #}
+        <button id="toggle-{{ item.step.slug }}" class="btn btn-sm btn-{% if item.status == 'done' %}quiet{% else %}primary{% endif %}" type="submit">{% if item.status == "done" %}Mark as not done{% else %}Mark as done{% endif %}</button>
+      </form>
+      {% endif %}
     </div>
   </li>
 {% endfor %}

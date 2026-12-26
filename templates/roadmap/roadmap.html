@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}My roadmap{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
-  <div><p class="eyebrow mb-1">My roadmap</p><h1 class="h2 mb-0">Your steps, in order</h1></div>
-  <div class="d-flex gap-2">
-    <a class="btn btn-outline-secondary" href="{% url 'profile_edit' %}">Change my situation</a>
-    <a class="btn btn-outline-secondary" href="{% url 'calendar_download' %}">Calendar (.ics)</a>
+<div class="page-head">
+  <h1 class="mb-0">Your steps, in order</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-quiet" href="{% url 'profile_edit' %}">Change my situation</a>
+    <a class="btn btn-quiet" href="{% url 'calendar_download' %}">{% include "icons/calendar.html" %} Calendar (.ics)</a>
   </div>
 </div>
 <div id="roadmap-body">{% include "roadmap/_roadmap_body.html" %}</div>

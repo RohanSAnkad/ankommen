@@ -6,6 +6,10 @@ each release is a Git tag (`v1.0.0`).
 ## [Unreleased]
 
 ### Changed
+- New visual design on every page: self-hosted Instrument Sans, one brand colour, status colours used only for
+  status, larger form controls and a segmented progress bar with one segment per step.
+- The start page shows an example plan calculated by the roadmap engine and lists every step.
+- Ticking a step on the roadmap keeps the keyboard focus on its button.
 - The public site moves from an Azure virtual machine to Render (web) and Neon (PostgreSQL), described in
   `render.yaml` and `docs/deployment-render-neon.md`.
 - Database connections are checked before reuse, because Neon closes them when it scales to zero.

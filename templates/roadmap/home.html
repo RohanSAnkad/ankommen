@@ -1,18 +1,78 @@
 {% extends "base.html" %}
+{% load ankommen %}
 {% block title %}Your start in Berlin, step by step{% endblock %}
-{% block content %}
-<section class="hero p-4 p-md-5 mb-4">
-  <p class="eyebrow" style="color:#f0a86a">For international students and employees</p>
-  <h1 class="display-5 fw-bold">Your start in Berlin, in the right order.</h1>
-  <p class="lead col-lg-8">Anmeldung, tax ID, health insurance, residence permit: Ankommen shows which steps apply to you, what each one needs, and the date you have to finish it by.</p>
-  <div class="d-flex flex-wrap gap-2 mt-3">
-    <a class="btn btn-accent btn-lg" href="{% url 'signup' %}">Create my roadmap</a>
-    <a class="btn btn-outline-light btn-lg" href="{% url 'step_list' %}">Browse all {{ step_count }} steps</a>
+{% block main %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Your start in Berlin, in the right order.</h1>
+      <p class="lead mb-0">Anmeldung, tax ID, health insurance, residence permit: Ankommen shows international students and employees which steps apply to them, what each one needs, and the date to finish it by.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="{% url 'signup' %}">Create my roadmap</a>
+        <a class="btn btn-quiet btn-lg" href="{% url 'step_list' %}">Browse all {{ steps|length }} steps</a>
+      </div>
+    </div>
+    {% if example.items %}
+    <div class="plan" role="group" aria-label="Example plan">
+      <div class="plan-head">{% include "roadmap/_progress.html" with roadmap=example %}</div>
+      <ol class="plan-list">
+        {% for item in example.items|slice:":5" %}
+        <li>
+          <span class="step status-{{ item.status }}"><span class="step-num" aria-hidden="true">{% if item.status == "done" %}{% include "icons/check.html" %}{% else %}{{ item.number }}{% endif %}</span></span>
+          <span class="plan-title">{{ item.step.title }}{% if item.status != "done" and item.plan.deadline %}<small>{{ item.plan.deadline|date:"j F" }}, {{ item.days_left|days_text }}</small>{% endif %}</span>
+          <span class="status status-{{ item.status }}">{% if item.status == "blocked" %}Waiting{% else %}{{ item.status|status_label }}{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      <p class="plan-foot">Example plan: a non-EU student who moved in eight days ago</p>
+    </div>
+    {% endif %}
   </div>
 </section>
-<div class="row g-3">
-  <div class="col-md-4"><div class="card h-100 p-3"><h2 class="h5">Only what applies to you</h2><p class="mb-0">Answer five questions. EU and non-EU citizens, students and employees get different plans.</p></div></div>
-  <div class="col-md-4"><div class="card h-100 p-3"><h2 class="h5">In the order that works</h2><p class="mb-0">Steps that depend on others stay locked until those are done, so you never queue for an appointment too early.</p></div></div>
-  <div class="col-md-4"><div class="card h-100 p-3"><h2 class="h5">With real deadlines</h2><p class="mb-0">The 14-day Anmeldung limit and other dates are calculated for you and can be added to your calendar.</p></div></div>
-</div>
+<section class="container page">
+  <div class="explain">
+    <div>
+      <h2>Only what applies to you</h2>
+      <p>Answer five questions. EU and non-EU citizens, students and employees get different plans.</p>
+      <ul class="demo">
+        <li><span>Residence permit</span><strong>Non-EU citizens</strong></li>
+        <li><span>University enrolment</span><strong>Students</strong></li>
+        <li><span>Payroll data</span><strong>Employees</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h2>In the order that works</h2>
+      <p>Steps that depend on others stay locked until those are done, so you never queue for an appointment too early.</p>
+      <ul class="demo">
+        <li><span>First</span><strong>Landlord's confirmation</strong></li>
+        <li><span>Then</span><strong>Anmeldung</strong></li>
+        <li><span>After that</span><strong>Tax ID</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h2>With real deadlines</h2>
+      <p>The 14-day Anmeldung limit and other dates are calculated for you and can be added to your calendar.</p>
+      <ul class="demo">
+        <li><span>Anmeldung</span><strong>14 days after moving in</strong></li>
+        <li><span>Broadcasting fee</span><strong>30 days after moving in</strong></li>
+        <li><span>Residence permit</span><strong>6 weeks before visa ends</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% if steps %}
+<section class="band">
+  <div class="container page">
+    <div class="page-head">
+      <div><h2 class="h3 mb-0">Every step, with its official source</h2>
+      <p class="muted">Open any step to see the documents, the cost and the office that handles it. No account needed.</p></div>
+    </div>
+    <ul class="catalog">
+      {% for step in steps %}
+      <li class="catalog-row"><div><h3><a href="{% url 'step_detail' step.slug %}">{{ step.title }}</a></h3><p>{{ step.authority.name }}</p></div>{% include "icons/chevron.html" %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

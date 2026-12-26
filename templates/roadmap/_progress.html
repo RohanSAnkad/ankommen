@@ -1,0 +1,4 @@
+<div class="progress-line"><strong>{{ roadmap.done }} of {{ roadmap.total }} steps done</strong><span class="muted">{{ roadmap.percent }}%</span></div>
+<div class="segments" role="progressbar" aria-label="Roadmap progress" aria-valuenow="{{ roadmap.percent }}" aria-valuemin="0" aria-valuemax="100">
+  {% for item in roadmap.items %}<span{% if item.status == "done" %} class="is-done"{% endif %}></span>{% endfor %}
+</div>
