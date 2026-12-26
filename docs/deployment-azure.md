@@ -1,5 +1,8 @@
 # Deployment on Microsoft Azure
 
+> Release 1.0.0 was hosted this way. The current deployment is described in
+> [deployment-render-neon.md](deployment-render-neon.md).
+
 This guide puts Ankommen online at `https://<dns-name>.<region>.cloudapp.azure.com` with a free HTTPS
 certificate. It uses one Ubuntu virtual machine that runs the same `docker-compose.yml` as a laptop.
 Time needed: about 30 minutes.

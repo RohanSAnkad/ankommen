@@ -1,7 +1,8 @@
 """Django settings for Ankommen.
 
 All environment-specific values are read from environment variables, so the
-same image runs locally, in CI and on the Azure VM (see .env.example).
+same image runs locally, in CI and on Render with a Neon database (see
+.env.example and render.yaml).
 """
 
 import os
@@ -32,6 +33,10 @@ for _local in ("127.0.0.1", "localhost"):
     if _local not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(_local)
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
+# Render sets this to the public host name of the service (<name>.onrender.com).
+if _render_host := os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip():
+    ALLOWED_HOSTS.append(_render_host)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{_render_host}")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -81,8 +86,13 @@ DATABASES = {
     "default": dj_database_url.parse(
         os.environ.get("DATABASE_URL", f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
         conn_max_age=60,
+        conn_health_checks=True,  # Neon closes connections when it scales to zero
     )
 }
+# Neon's pooled host names contain "-pooler". PgBouncer runs there in transaction
+# mode, which does not support server-side cursors.
+if "-pooler." in DATABASES["default"].get("HOST", ""):
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -114,9 +124,9 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "home"
 
-# Security settings (NF3). Caddy terminates TLS and passes the original scheme
-# in X-Forwarded-Proto. DJANGO_HTTPS=false allows a production-like local run
-# over plain http (docker compose on a laptop).
+# Security settings (NF3). The proxy (Caddy or Render) terminates TLS and passes
+# the original scheme in X-Forwarded-Proto. DJANGO_HTTPS=false allows a
+# production-like local run over plain http (docker compose on a laptop).
 HTTPS = env_bool("DJANGO_HTTPS", not DEBUG)
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
@@ -129,7 +139,7 @@ if HTTPS:
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600"))
 
-# The app runs on a sub-domain it does not own (*.cloudapp.azure.com), so HSTS
+# The app runs on a sub-domain it does not own (*.onrender.com), so HSTS
 # must not be extended to sibling sub-domains or the browser preload list.
 SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
 

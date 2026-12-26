@@ -11,10 +11,10 @@ Sciences, by Rohan Somashekhar Ankad.
 
 | | |
 |---|---|
-| Live application | https://ankommen-rohan.spaincentral.cloudapp.azure.com |
-| Demo login | `demo@ankommen.example` / `Berlin-Demo-2027` (shared demo account, reset on every deployment) |
+| Live application | Moving from Azure to Render and Neon; the new link follows here |
+| Demo login | `demo@ankommen.example` / `Berlin-Demo-2027` (shared demo account, reset on every start) |
 | Version | 1.0.0 (see [CHANGELOG](CHANGELOG.md)) |
-| Stack | Python 3.12, Django 5.2 LTS, PostgreSQL 17, HTMX, Bootstrap 5, Docker Compose, Caddy |
+| Stack | Python 3.12, Django 5.2 LTS, PostgreSQL 17, HTMX, Bootstrap 5, Docker Compose, Caddy, Render, Neon |
 
 ![Roadmap of the demo user](docs/screenshots/roadmap.png)
 
@@ -27,7 +27,7 @@ Sciences, by Rohan Somashekhar Ankad.
 5. [Tests and quality checks](#tests-and-quality-checks)
 6. [Architecture in brief](#architecture-in-brief)
 7. [Repository structure](#repository-structure)
-8. [Deployment on Microsoft Azure](#deployment-on-microsoft-azure)
+8. [Deployment on Render and Neon](#deployment-on-render-and-neon)
 9. [Third-party software](#third-party-software)
 10. [Documentation](#documentation)
 
@@ -113,7 +113,7 @@ python manage.py runserver
 ## Tests and quality checks
 
 ```bash
-pytest --cov              # 43 tests: unit, integration and acceptance
+pytest --cov              # 47 tests: unit, integration and acceptance
 ruff check . && ruff format --check .
 ```
 
@@ -163,15 +163,19 @@ ankommen/
 ├── tests/              pytest test suite
 ├── docker/             Entrypoint and Caddyfile
 ├── docs/               Architecture, requirements, traceability, deployment, technical debt, diagrams
-├── Dockerfile  docker-compose.yml  .env.example
+├── Dockerfile  docker-compose.yml  render.yaml  .env.example
 └── .github/workflows/  Continuous integration
 ```
 
-## Deployment on Microsoft Azure
+## Deployment on Render and Neon
 
-Step-by-step guide: [docs/deployment-azure.md](docs/deployment-azure.md). In short: an Ubuntu VM with Docker,
-a DNS name from Azure, `SITE_ADDRESS` set to that name in `.env`, `docker compose up -d --build`. Caddy then
-obtains a Let's Encrypt certificate automatically.
+Step-by-step guide: [docs/deployment-render-neon.md](docs/deployment-render-neon.md). In short: the PostgreSQL
+database runs on [Neon](https://neon.com), the same Docker image runs as a web service on
+[Render](https://render.com), and [render.yaml](render.yaml) describes the setup. Both are free plans in
+Frankfurt. The service sleeps when nobody uses it, so the first visit can take about a minute.
+
+Release 1.0.0 ran on an Azure virtual machine with Docker Compose. That guide still works for any Linux
+server: [docs/deployment-azure.md](docs/deployment-azure.md).
 
 ## Third-party software
 
@@ -198,7 +202,8 @@ The step content is based on official public sources, linked on every step page.
 | [docs/requirements.md](docs/requirements.md) | User stories with acceptance criteria and status, non-functional requirements |
 | [docs/architecture.md](docs/architecture.md) | Architecture documentation (arc42 structure) and design decisions |
 | [docs/traceability.md](docs/traceability.md) | Requirement → test → result |
-| [docs/deployment-azure.md](docs/deployment-azure.md) | Installation on Microsoft Azure |
+| [docs/deployment-render-neon.md](docs/deployment-render-neon.md) | Deployment on Render with a Neon database |
+| [docs/deployment-azure.md](docs/deployment-azure.md) | Installation on a virtual machine (Microsoft Azure, release 1.0.0) |
 | [docs/technical-debt.md](docs/technical-debt.md) | Known limitations and technical debt |
 | [docs/installation-manual.pdf](docs/installation-manual.pdf) | Installation and user manual (PDF) |
 

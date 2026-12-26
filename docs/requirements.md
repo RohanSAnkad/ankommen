@@ -58,10 +58,10 @@ The full list with the test that checks each criterion is in [traceability.md](t
 | ID | Quality | Requirement | Verification | Result |
 |---|---|---|---|---|
 | NF1 | Usability | First-time user reaches the roadmap without help in under 3 minutes | Usability test, 3 users | Planned for the final phase |
-| NF2 | Performance | 95% of page requests answered in under 500 ms | `scripts/load_test.py`, 20 concurrent logged-in users, 1,000 requests | Passing locally on the production configuration (Gunicorn, PostgreSQL, 2 CPU cores): p95 126 ms, median 97 ms, 0 errors; repeat on Azure |
+| NF2 | Performance | 95% of page requests answered in under 500 ms | `scripts/load_test.py`, 20 concurrent logged-in users, 1,000 requests | Passing locally on the production configuration (Gunicorn, PostgreSQL, 2 CPU cores): p95 126 ms, median 97 ms, 0 errors; not yet repeated on Render |
 | NF3 | Security | HTTPS only, hashed passwords, CSRF protection, secure cookies, security headers | `manage.py check --deploy` in CI | Passing |
 | NF4 | Privacy (GDPR) | Only data needed for the roadmap; no ID numbers; full deletion | Data model review, deletion test | Passing |
 | NF5 | Correctness of content | Every step has an official source link and a "last verified" date | Automated test over seed data | Passing |
 | NF6 | Maintainability | Layered modules, ruff clean, domain coverage of at least 80% | CI | Passing (domain 100%, total 95%) |
-| NF7 | Portability | One `docker compose up` locally and on Azure | CI end-to-end job | Passing |
+| NF7 | Portability | One `docker compose up` locally and on a server | CI end-to-end job | Passing |
 | NF8 | Accessibility | Responsive from 360 px; WCAG 2.1 AA contrast; status in words, not colour only | Manual check, Lighthouse | Passing in manual check |
